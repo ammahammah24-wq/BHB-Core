@@ -1,0 +1,16 @@
+---
+
+## 2️⃣ التأكد من ملف `.gitignore` لحماية البيانات
+
+أنشئ ملفاً باسم **`.gitignore`** (تأكد من وجود النقطة في البداية) لحظر رفع بياناتك الشخصية:
+
+```text
+# Exclude sensitive wallet data
+*wallet*.json
+*.json
+
+# Exclude Python runtime & environment
+__pycache__/
+*.pyc
+.env
+venv/
