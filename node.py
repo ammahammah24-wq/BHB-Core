@@ -5,9 +5,9 @@ import os
 import time
 from ecdsa import SECP256k1, VerifyingKey
 from flask import Flask, jsonify, request
-
+from flask_cors import CORS
 app = Flask(__name__)
-
+CORS(app)
 
 # --- CRYPTOGRAPHIC UTILITIES ---
 def verify_signature(
@@ -253,6 +253,6 @@ def get_balance(address):
     balance = blockchain.get_balance_of_address(address)
     return jsonify({"address": address, "balance": balance}), 200
 
-
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=True)
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port)
